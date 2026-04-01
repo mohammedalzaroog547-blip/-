@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>مدرسة اللمسة الأولى لكرة القدم</title>
+<style>
+body {
+    font-family: Arial;
+    background: #0d1b2a;
+    color: white;
+    text-align: center;
+    margin: 0;
+}
+
+header {
+    background: #1b263b;
+    padding: 20px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.container {
+    padding: 20px;
+}
+
+.card {
+    background: #1b263b;
+    margin: 15px auto;
+    padding: 15px;
+    border-radius: 10px;
+    width: 80%;
+}
+
+button {
+    padding: 10px 20px;
+    background: #e63946;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+input, textarea {
+    width: 80%;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 5px;
+    border: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+⚽ مدرسة اللمسة الأولى لكرة القدم
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>إرسال ملاحظة للاعب</h2>
+
+<input type="text" id="playerName" placeholder="اسم اللاعب">
+<br>
+<textarea id="note" placeholder="اكتب الملاحظة"></textarea>
+<br>
+<button onclick="sendNote()">إرسال</button>
+
+</div>
+
+<div class="card">
+<h2>الملاحظات</h2>
+<ul id="notesList"></ul>
+</div>
+
+</div>
+
+<script>
+function sendNote() {
+    let name = document.getElementById("playerName").value;
+    let note = document.getElementById("note").value;
+
+    if(name === "" || note === "") {
+        alert("اكمل البيانات");
+        return;
+    }
+
+    let list = document.getElementById("notesList");
+    let item = document.createElement("li");
+
+    item.innerHTML = "<b>" + name + ":</b> " + note;
+
+    list.appendChild(item);
+
+    document.getElementById("playerName").value = "";
+    document.getElementById("note").value = "";
+}
+</script>
+
+</body>
+</html>
